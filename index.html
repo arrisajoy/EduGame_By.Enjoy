@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>EduGame_By.Enjoy - ศูนย์รวมเกมการศึกษา & Web AR</title>
+    <title>EduGame_By.Enjoy - ศูนย์รวมเกมการศึกษา Web AR & คลังสื่อการสอน</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -16,6 +16,8 @@
         ::-webkit-scrollbar-track { background: #f1f1f1; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
@@ -26,39 +28,41 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Logo -->
                 <div class="flex items-center gap-3 cursor-pointer" onclick="filterCategory('all')">
-                    <div class="w-10 h-10 bg-gradient-to-tr from-indigo-600 to-purple-500 rounded-xl flex items-center justify-center text-white shadow-md">
+                    <div class="w-10 h-10 bg-gradient-to-tr from-indigo-600 to-purple-500 rounded-xl flex items-center justify-center text-white shadow-md shrink-0">
                         <i class="fa-solid fa-gamepad text-xl"></i>
                     </div>
                     <div>
-                        <span class="font-bold text-xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">EduGame_By.Enjoy</span>
+                        <span class="font-bold text-lg sm:text-xl bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-purple-600">EduGame_By.Enjoy</span>
                         <div class="flex items-center gap-1.5 -mt-1">
                             <span class="hidden sm:inline-block text-xs text-slate-400">พื้นที่แห่งการเรียนรู้ & Web AR</span>
-                            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center gap-1">
-                                <i class="fa-solid fa-camera"></i> เปิดกล้อง AR ได้จริง
+                            <span class="text-[10px] sm:text-[11px] font-medium px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center gap-1">
+                                <i class="fa-solid fa-shield-halved"></i> ซ่อนสื่อส่วนตัวได้
                             </span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Teacher Controls -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <button id="teacherLoginBtn" onclick="openPinModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl font-medium text-sm transition flex items-center gap-2 border border-slate-200">
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button id="teacherLoginBtn" onclick="openPinModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-medium text-xs sm:text-sm transition flex items-center gap-1.5 border border-slate-200">
                         <i class="fa-solid fa-lock text-slate-500"></i>
-                        <span class="hidden sm:inline">โหมดคุณครู</span>
+                        <span>โหมดคุณครู</span>
                     </button>
 
-                    <div id="teacherActiveControls" class="hidden flex items-center gap-1.5 sm:gap-2">
-                        <button onclick="openAddGameModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl font-medium text-sm transition shadow-sm flex items-center gap-1.5">
+                    <div id="teacherActiveControls" class="hidden flex items-center gap-1 sm:gap-2">
+                        <button onclick="openAddGameModal()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-2.5 sm:px-3.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5">
                             <i class="fa-solid fa-plus-circle"></i>
-                            <span>เพิ่มเกมใหม่</span>
+                            <span>เพิ่มสื่อ/เกม</span>
                         </button>
-                        <button onclick="openChangePinModal()" title="เปลี่ยนรหัสผ่านคุณครู" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl font-medium text-sm transition flex items-center gap-1.5 border border-slate-200">
+                        <button onclick="openExportModal()" title="เผยแพร่ให้นักเรียนทุกเครื่อง" class="bg-emerald-600 hover:bg-emerald-700 text-white px-2.5 sm:px-3 py-2 rounded-xl font-medium text-xs sm:text-sm transition shadow-sm flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span class="hidden sm:inline">เผยแพร่/อัปเดตทุกเครื่อง</span>
+                        </button>
+                        <button onclick="openChangePinModal()" title="เปลี่ยนรหัสผ่านคุณครู" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-2.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition flex items-center gap-1 border border-slate-200">
                             <i class="fa-solid fa-key text-indigo-600"></i>
-                            <span class="hidden md:inline">เปลี่ยนรหัส</span>
                         </button>
-                        <button onclick="lockTeacherMode()" title="ออกจากโหมดคุณครู" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-3 py-2 rounded-xl font-medium text-sm transition flex items-center gap-1.5">
+                        <button onclick="lockTeacherMode()" title="ออกจากโหมดคุณครู" class="bg-amber-100 hover:bg-amber-200 text-amber-800 px-2.5 py-2 rounded-xl font-medium text-xs sm:text-sm transition flex items-center gap-1">
                             <i class="fa-solid fa-lock-open"></i>
-                            <span class="hidden md:inline">ล็อก</span>
                         </button>
                     </div>
                 </div>
@@ -67,28 +71,28 @@
     </nav>
 
     <!-- Hero Banner -->
-    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-8 sm:py-12 px-4 shadow-inner">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white py-6 sm:py-10 px-4 shadow-inner">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
             <div class="text-center md:text-left max-w-2xl">
-                <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                    🚀 เรียนรู้ผ่านการเล่น & สื่อ 3D Web AR
+                <span class="inline-block bg-white/20 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full mb-2">
+                    🚀 EduGame_By.Enjoy • เกมการศึกษา 3D Web AR & คลังสื่อการสอน
                 </span>
-                <h1 class="text-3xl sm:text-4xl font-bold mb-3 leading-tight">เลือกเกมที่ชอบ แล้วมาสนุกกับการเรียนรู้กันเลย!</h1>
-                <p class="text-indigo-100 text-sm sm:text-base">คลังเกมการศึกษาและสื่อ 3D AR เปิดกล้องส่องบนโต๊ะเรียนจริงได้ทันที</p>
+                <h1 class="text-2xl sm:text-4xl font-bold mb-2 leading-tight">เลือกเกมหรือสื่อที่ชอบ แล้วเริ่มเรียนรู้ได้เลย!</h1>
+                <p class="text-indigo-100 text-xs sm:text-base">เล่นเกมการศึกษา เปิดกล้อง AR ย่อ-ขยายบนโต๊ะเรียน หรือกดดาวน์โหลดข้อสอบ PDF จากภายในเกมได้ทันที</p>
             </div>
             <div class="w-full md:w-80">
                 <div class="relative">
-                    <input type="text" id="searchInput" onkeyup="renderGames()" placeholder="ค้นหาชื่อเกม..." class="w-full pl-10 pr-4 py-3 rounded-2xl text-slate-800 bg-white/95 backdrop-blur shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 transition">
-                    <i class="fa-solid fa-search absolute left-3.5 top-3.5 text-slate-400"></i>
+                    <input type="text" id="searchInput" onkeyup="renderGames()" placeholder="ค้นหาชื่อเกม หรือ สื่อการสอน..." class="w-full pl-10 pr-4 py-2.5 sm:py-3 rounded-2xl text-slate-800 bg-white/95 backdrop-blur shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 transition text-sm">
+                    <i class="fa-solid fa-search absolute left-3.5 top-3 sm:top-3.5 text-slate-400"></i>
                 </div>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         <!-- Category Filter -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none" id="categoryTabs">
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-5 scrollbar-none" id="categoryTabs">
             <button onclick="filterCategory('all')" data-cat="all" class="cat-btn active bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition shadow-sm">
                 🌟 ทั้งหมด
             </button>
@@ -104,22 +108,29 @@
             <button onclick="filterCategory('general')" data-cat="general" class="cat-btn bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-slate-200">
                 🧩 ความรู้ทั่วไป / ฝึกสมอง
             </button>
+            <button onclick="filterCategory('resources')" data-cat="resources" class="cat-btn bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-slate-200">
+                📁 คลังสื่อ / ข้อสอบ / PDF
+            </button>
+            <button id="privateCatBtn" onclick="filterCategory('private')" data-cat="private" class="hidden cat-btn bg-rose-50 text-rose-700 hover:bg-rose-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-rose-200">
+                🔒 เฉพาะคุณครู (ซ่อนจากนักเรียน)
+            </button>
         </div>
 
         <!-- Games Grid -->
-        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+        <div id="gamesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+        </div>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300">
-            <div class="text-5xl mb-4">🎮</div>
-            <h3 class="text-xl font-bold text-slate-700 mb-2">ยังไม่มีเกมในหมวดหมู่นี้</h3>
-            <p class="text-slate-500 text-sm">ลองเลือกดูเกมในหมวดหมู่อื่น หรือเข้าโหมดคุณครูเพื่อเพิ่มเกมใหม่นะครับ</p>
+            <div class="text-5xl mb-4">📂</div>
+            <h3 class="text-xl font-bold text-slate-700 mb-2">ยังไม่มีรายการในหมวดหมู่นี้</h3>
+            <p class="text-slate-500 text-sm">ลองเลือกดูในหมวดหมู่อื่น หรือเข้าโหมดคุณครูเพื่อเพิ่มรายการใหม่ได้เลยครับ</p>
         </div>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-6 text-center text-slate-500 text-sm mt-auto">
-        <p>© 2026 EduGame_By.Enjoy - พื้นที่สร้างสรรค์สื่อการสอนรูปแบบเกม & Web AR</p>
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-slate-500 text-xs sm:text-sm mt-auto">
+        <p>© 2026 EduGame_By.Enjoy - ศูนย์รวมเกมการศึกษา Web AR และคลังสื่อการสอน</p>
     </footer>
 
     <!-- MODAL: ยืนยันรหัสผ่านคุณครู -->
@@ -129,7 +140,7 @@
                 <i class="fa-solid fa-shield-halved"></i>
             </div>
             <h3 class="text-xl font-bold text-slate-800 mb-1">เข้าสู่โหมดคุณครู</h3>
-            <p class="text-xs text-slate-500 mb-5">กรอกรหัสผ่านเพื่อเพิ่ม แก้ไขโค้ดทับ หรือลบเกม (รหัสเริ่มต้น: 1234)</p>
+            <p class="text-xs text-slate-500 mb-5">กรอกรหัสผ่านเพื่อจัดการสื่อและเปิดดูเอกสารส่วนตัว (รหัสเริ่มต้น: 1234)</p>
             <form onsubmit="verifyTeacherPin(event)" class="space-y-4">
                 <input type="password" id="pinInput" maxlength="12" required placeholder="กรอกรหัสผ่าน..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-xl tracking-widest focus:ring-2 focus:ring-indigo-500 outline-none">
                 <p id="pinError" class="text-xs text-rose-500 hidden font-medium">รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่</p>
@@ -148,7 +159,7 @@
                 <i class="fa-solid fa-key"></i>
             </div>
             <h3 class="text-xl font-bold text-slate-800 mb-1">เปลี่ยนรหัสผ่านคุณครู</h3>
-            <p class="text-xs text-slate-500 mb-5">ตั้งรหัสผ่านใหม่สำหรับเข้าสู่โหมดจัดการเกม</p>
+            <p class="text-xs text-slate-500 mb-5">ตั้งรหัสผ่านใหม่สำหรับเข้าสู่โหมดจัดการสื่อ</p>
             <form onsubmit="saveNewTeacherPin(event)" class="space-y-3 text-left">
                 <div>
                     <label class="block text-xs font-medium text-slate-600 mb-1">รหัสผ่านเดิม</label>
@@ -171,17 +182,17 @@
         </div>
     </div>
 
-    <!-- MODAL: เพิ่ม / แก้ไขโค้ดเกมทับ -->
+    <!-- MODAL: เพิ่ม / แก้ไขโค้ดเกมทับ + ตั้งค่าสาธารณะ/ส่วนตัว -->
     <div id="addGameModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl transform transition-all my-8">
-            <div class="flex justify-between items-center mb-6 border-b border-slate-100 pb-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-7 shadow-2xl transform transition-all my-4">
+            <div class="flex justify-between items-center mb-4 border-b border-slate-100 pb-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
                         <i class="fa-solid fa-code text-lg"></i>
                     </div>
                     <div>
-                        <h2 id="modalFormTitle" class="text-xl font-bold text-slate-800">เพิ่มเกมใหม่เข้าสู่ระบบ</h2>
-                        <p class="text-xs text-slate-500">วางโค้ด HTML/JS หรือแก้ไขโค้ดทับของเดิมได้ทันที (รองรับกล้อง AR)</p>
+                        <h2 id="modalFormTitle" class="text-lg sm:text-xl font-bold text-slate-800">เพิ่มเกม / สื่อการสอนใหม่</h2>
+                        <p class="text-xs text-slate-500">เลือกตั้งค่าได้ว่าจะให้ทุกคนเห็น หรือซ่อนไว้ดูเฉพาะคุณครู</p>
                     </div>
                 </div>
                 <button onclick="closeAddGameModal()" class="text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition">
@@ -189,63 +200,119 @@
                 </button>
             </div>
 
-            <form id="addGameForm" onsubmit="saveNewGame(event)" class="space-y-4">
+            <form id="addGameForm" onsubmit="saveNewGame(event)" class="space-y-3.5">
                 <input type="hidden" id="editGameId" value="">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อเกม <span class="text-red-500">*</span></label>
-                        <input type="text" id="gameTitle" required placeholder="เช่น วัฏจักรน้ำ 3D AR, คณิตคิดเร็ว" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ชื่อเกม / ชื่อเอกสาร <span class="text-red-500">*</span></label>
+                        <input type="text" id="gameTitle" required placeholder="เช่น เฉลยข้อสอบ ป.5 หรือ เอกสารส่วนตัว" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none transition text-sm">
                     </div>
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">หมวดหมู่ <span class="text-red-500">*</span></label>
-                        <select id="gameCategory" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-white">
+                        <select id="gameCategory" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-white text-sm">
                             <option value="science">🔬 วิทยาศาสตร์ / 3D AR</option>
                             <option value="math">🔢 คณิตศาสตร์</option>
                             <option value="language">🔤 ภาษาอังกฤษ / ไทย</option>
                             <option value="general">🧩 ความรู้ทั่วไป / ฝึกสมอง</option>
+                            <option value="resources">📁 คลังสื่อ / ข้อสอบ / PDF</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- สิทธิ์การมองเห็น (สาธารณะ vs ซ่อนเฉพาะคุณครู) -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                    <label class="block text-xs font-bold text-slate-700 mb-2">สิทธิ์การมองเห็นรายการนี้:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer hover:border-indigo-400 transition">
+                            <input type="radio" name="gameVisibility" id="visPublic" value="public" checked class="w-4 h-4 text-indigo-600">
+                            <div>
+                                <div class="text-xs font-bold text-slate-800">🌐 สาธารณะ (ทุกคนเห็น)</div>
+                                <div class="text-[11px] text-slate-500">นักเรียนและทุกคนเปิดเล่นได้ทันที</div>
+                            </div>
+                        </label>
+                        <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-rose-200 bg-rose-50/50 cursor-pointer hover:border-rose-400 transition">
+                            <input type="radio" name="gameVisibility" id="visPrivate" value="private" class="w-4 h-4 text-rose-600">
+                            <div>
+                                <div class="text-xs font-bold text-rose-700">🔒 ส่วนตัว (เฉพาะคุณครู)</div>
+                                <div class="text-[11px] text-rose-600/80">ซ่อนจากนักเรียน และเข้ารหัสโค้ดไว้</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
-                        <label class="block text-sm font-medium text-slate-700 mb-1">ไอคอนเกม (Emoji)</label>
-                        <input type="text" id="gameIcon" value="🎮" maxlength="2" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-center text-xl">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">ไอคอน (Emoji)</label>
+                        <input type="text" id="gameIcon" value="🎮" maxlength="2" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-center text-xl">
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-sm font-medium text-slate-700 mb-1">คำอธิบายสั้นๆ / วิธีเล่น</label>
-                        <input type="text" id="gameDesc" placeholder="เช่น แบบจำลอง 3 มิติ พร้อมเปิดกล้อง AR ส่องบนโต๊ะเรียน" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        <input type="text" id="gameDesc" placeholder="เช่น ไฟล์เอกสารหรือแบบทดสอบสำหรับครู" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none text-sm">
                     </div>
                 </div>
 
                 <div>
                     <div class="flex justify-between items-center mb-1">
-                        <label class="block text-sm font-medium text-slate-700">โค้ดเกมทั้งหมด (HTML Code) <span class="text-red-500">*</span></label>
+                        <label class="block text-sm font-medium text-slate-700">โค้ด HTML ทั้งหมด <span class="text-red-500">*</span></label>
                         <button type="button" onclick="clearCodeBox()" class="text-xs text-rose-600 hover:text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md font-medium transition">
                             <i class="fa-solid fa-eraser"></i> ล้างช่องโค้ดเพื่อวางทับ
                         </button>
                     </div>
-                    <textarea id="gameCode" required rows="8" placeholder="<!DOCTYPE html>&#10;<html>&#10;... วางโค้ดเกมทั้งหมดที่นี่ ...&#10;</html>" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-xs bg-slate-50 text-slate-700"></textarea>
+                    <textarea id="gameCode" required rows="6" placeholder="<!DOCTYPE html>&#10;<html>&#10;... วางโค้ดเกมหรือโค้ดไฟล์เอกสารทั้งหมดที่นี่ ...&#10;</html>" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 outline-none font-mono text-xs bg-slate-50 text-slate-700"></textarea>
                 </div>
 
-                <div class="flex justify-end gap-3 pt-4 border-t border-slate-100">
-                    <button type="button" onclick="closeAddGameModal()" class="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-medium transition">ยกเลิก</button>
-                    <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium transition shadow-md flex items-center gap-2">
-                        <i class="fa-solid fa-floppy-disk"></i> บันทึกโค้ดเกม
+                <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="closeAddGameModal()" class="px-5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-medium text-sm transition">ยกเลิก</button>
+                    <button type="submit" id="saveGameBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium text-sm transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-floppy-disk"></i> บันทึกข้อมูล
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- MODAL: หน้าต่างเล่นเกม (เปิดกล้อง AR ได้จริง 100% + พอดีหน้าจอไม่ต้องเลื่อน) -->
-    <div id="playGameModal" class="fixed inset-0 w-screen h-[100dvh] bg-slate-950 z-50 hidden flex flex-col overflow-hidden">
+    <!-- MODAL: เผยแพร่ให้นักเรียน / อัปเดตทุกเครื่อง -->
+    <div id="exportModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+            <div class="flex justify-between items-center mb-3 border-b border-slate-100 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800">อัปเดตให้ใช้งานได้ทุกเครื่อง</h3>
+                        <p class="text-xs text-slate-500">รายการส่วนตัวจะถูกเข้ารหัสซ่อนไว้ เห็นเฉพาะตอนครูใส่รหัส</p>
+                    </div>
+                </div>
+                <button onclick="closeExportModal()" class="text-slate-400 hover:text-slate-600 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center">
+                    <i class="fa-solid fa-times"></i>
+                </button>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-900 space-y-1.5 mb-4">
+                <p class="font-bold">📌 วิธีอัปเดตลง GitHub เพื่อให้เปิดดูได้จากทุกเครื่อง:</p>
+                <p>1. กดปุ่ม <b>"คัดลอกโค้ดเว็บฉบับอัปเดต"</b> ด้านล่าง</p>
+                <p>2. กดปุ่ม <b>"เปิดหน้าแก้ไข GitHub"</b> แล้วนำไปวางทับไฟล์ <code class="bg-white px-1 rounded">index.html</code> เดิม และกดบันทึก (Commit changes)</p>
+                <p class="text-rose-700 font-medium">🔒 รายการที่ตั้งเป็น "ส่วนตัว" จะถูกเข้ารหัสซ่อนไว้ นักเรียนจะมองไม่เห็น แต่คุณครูเข้าโหมดคุณครูจากเครื่องไหนก็เปิดดูได้ทันที!</p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+                <button onclick="copyUpdatedSiteCode()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-3 px-4 rounded-xl font-semibold text-sm shadow transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-copy"></i> คัดลอกโค้ดเว็บฉบับอัปเดต
+                </button>
+                <a href="https://github.com/arrisajoy/EduGame_By.Enjoy/edit/main/index.html" target="_blank" rel="noopener noreferrer" class="flex-1 bg-slate-800 hover:bg-slate-900 text-white py-3 px-4 rounded-xl font-semibold text-sm shadow transition flex items-center justify-center gap-2 text-center">
+                    <i class="fa-brands fa-github"></i> เปิดหน้าแก้ไข GitHub
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: หน้าต่างเล่นเกม / เปิดดูเอกสาร -->
+    <div id="playGameModal" class="fixed inset-0 bg-slate-950 z-50 hidden flex flex-col w-screen h-[100dvh] overflow-hidden">
         <div id="playerHeader" class="bg-slate-900 text-white px-3 py-2 flex justify-between items-center shadow-md border-b border-slate-800 shrink-0">
             <div class="flex items-center gap-2 min-w-0">
                 <span id="playerGameIcon" class="text-xl shrink-0">🎮</span>
                 <div class="truncate">
                     <h3 id="playerGameTitle" class="font-bold text-sm sm:text-base leading-tight truncate">ชื่อเกม</h3>
-                    <p id="playerGameDesc" class="text-[11px] text-slate-400 hidden sm:block truncate">คำอธิบายเกม</p>
+                    <p id="playerGameDesc" class="text-[11px] text-slate-400 hidden sm:block truncate">คำอธิบาย</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
@@ -253,9 +320,8 @@
                     <i id="fullscreenIcon" class="fa-solid fa-expand"></i>
                     <span class="hidden sm:inline">เต็มจอ</span>
                 </button>
-                <button onclick="reloadCurrentGame()" title="เริ่มเกมใหม่" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1">
+                <button onclick="reloadCurrentGame()" title="โหลดใหม่" class="bg-slate-800 hover:bg-slate-700 text-white px-2.5 py-1.5 rounded-lg text-xs transition flex items-center gap-1">
                     <i class="fa-solid fa-rotate-right"></i>
-                    <span class="hidden sm:inline">เล่นใหม่</span>
                 </button>
                 <button onclick="closePlayModal()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-lg text-xs font-medium transition flex items-center gap-1 shadow">
                     <i class="fa-solid fa-door-open"></i>
@@ -264,14 +330,14 @@
             </div>
         </div>
         <div class="flex-1 w-full h-full bg-slate-950 relative overflow-hidden">
-            <iframe id="gameIframe" class="absolute inset-0 w-full h-full border-0" allow="camera *; microphone *; fullscreen *; accelerometer *; gyroscope *; magnetometer *; xr-spatial-tracking *; geolocation *; clipboard-write *" allowfullscreen></iframe>
+            <iframe id="gameIframe" class="absolute inset-0 w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals allow-downloads allow-top-navigation-by-user-activation" allow="camera *; microphone *; fullscreen *; accelerometer *; gyroscope *; magnetometer *; xr-spatial-tracking *; geolocation *; clipboard-write *" allowfullscreen></iframe>
         </div>
     </div>
 
     <!-- Custom Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
-        <i class="fa-solid fa-check-circle text-emerald-400 text-lg"></i>
-        <span id="toastMsg" class="text-sm font-medium">บันทึกเรียบร้อย</span>
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-800 text-white px-5 py-3 rounded-2xl shadow-xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3 max-w-xs sm:max-w-md">
+        <i class="fa-solid fa-check-circle text-emerald-400 text-lg shrink-0"></i>
+        <span id="toastMsg" class="text-xs sm:text-sm font-medium">บันทึกเรียบร้อย</span>
     </div>
 
     <!-- Confirm Delete Modal -->
@@ -280,11 +346,11 @@
             <div class="w-14 h-14 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
                 <i class="fa-solid fa-trash-can"></i>
             </div>
-            <h3 class="text-lg font-bold text-slate-800 mb-2">ต้องการลบเกมนี้ใช่ไหม?</h3>
-            <p class="text-sm text-slate-500 mb-6">เกมนี้จะถูกลบออกจากรายการและไม่สามารถกู้คืนได้</p>
+            <h3 class="text-lg font-bold text-slate-800 mb-2">ต้องการลบรายการนี้ใช่ไหม?</h3>
+            <p class="text-sm text-slate-500 mb-6">รายการนี้จะถูกลบออกจากระบบและไม่สามารถกู้คืนได้</p>
             <div class="flex justify-center gap-3">
                 <button onclick="closeDeleteModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm transition">ยกเลิก</button>
-                <button id="confirmDeleteBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm transition shadow">ลบเกม</button>
+                <button id="confirmDeleteBtn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm transition shadow">ลบรายการ</button>
             </div>
         </div>
     </div>
@@ -292,13 +358,33 @@
     <script>
         let teacherPin = localStorage.getItem('edugame_teacher_pin') || "1234";
 
-        const defaultGames = [
+        // ฟังก์ชันเข้ารหัสและถอดรหัสข้อความสำหรับสื่อส่วนตัวของครู (ป้องกันการเปิดดูซอร์สโค้ดตรงๆ)
+        function encodeSecret(str) {
+            try {
+                return 'ENC::' + btoa(encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function(match, p1) {
+                    return String.fromCharCode('0x' + p1);
+                }));
+            } catch (e) { return str; }
+        }
+
+        function decodeSecret(str) {
+            if (!str || !str.startsWith('ENC::')) return str;
+            try {
+                const raw = str.slice(5);
+                return decodeURIComponent(Array.prototype.map.call(atob(raw), function(c) {
+                    return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+                }).join(''));
+            } catch (e) { return str; }
+        }
+
+        const embeddedGames = [
             {
                 id: 'demo-water-ar-p5',
                 title: 'วัฏจักรน้ำ 3D Web AR (ป.5)',
                 category: 'science',
+                visibility: 'public',
                 icon: '🌧️',
-                desc: 'แบบจำลอง 3 มิติพร้อมเปิดกล้อง AR ส่องดูบนโต๊ะเรียนจริง + แบบทดสอบ ป.5',
+                desc: 'แบบจำลอง 3 มิติพร้อมเปิดกล้อง AR ส่องดูบนโต๊ะเรียนจริง ย่อ-ขยายได้ + แบบทดสอบ ป.5',
                 createdAt: 3000,
                 code: `<!DOCTYPE html>
 <html lang="th">
@@ -329,46 +415,46 @@
     <div id="canvas-container"></div>
     <div id="hotspots-layer"></div>
 
-    <header class="fixed top-0 left-0 right-0 z-30 p-2.5 sm:p-4 flex justify-between items-center pointer-events-none gap-2">
-        <div class="glass-panel rounded-xl px-3 py-2 pointer-events-auto flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow">
-                <i class="fa-solid fa-water text-sm"></i>
+    <header class="fixed top-0 left-0 right-0 z-30 p-2 sm:p-4 flex justify-between items-center pointer-events-none gap-2">
+        <div class="glass-panel rounded-xl px-2.5 py-1.5 pointer-events-auto flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center text-white shadow">
+                <i class="fa-solid fa-water text-xs"></i>
             </div>
             <div>
                 <h1 class="text-xs sm:text-sm font-bold text-white leading-tight">วัฏจักรน้ำ 3D (ป.5)</h1>
-                <p class="text-[10px] text-sky-300 hidden sm:block">ลากเพื่อหมุน • ถ่างนิ้วซูม • แตะป้ายชื่อ</p>
+                <p class="text-[10px] text-sky-300 hidden sm:block">ลากเพื่อหมุน • กด +/- ย่อขยาย AR</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto">
-            <button id="btn-ar-toggle" onclick="toggleARMode()" class="glass-panel hover:bg-slate-800/90 text-white px-3 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition border border-sky-500/40">
+        <div class="flex items-center gap-1 sm:gap-2 pointer-events-auto">
+            <button id="btn-ar-toggle" onclick="toggleARMode()" class="glass-panel hover:bg-slate-800/90 text-white px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-1.5 transition border border-sky-500/40">
                 <i id="ar-icon" class="fa-solid fa-camera text-sky-400"></i>
                 <span id="ar-text">เปิดกล้อง AR</span>
             </button>
-            <button id="btn-info-toggle" onclick="toggleInfoCard()" class="glass-panel hover:bg-slate-800/90 text-sky-300 p-2.5 rounded-xl text-xs transition" title="เปิด/ปิดคำอธิบาย">
+            <button id="btn-info-toggle" onclick="toggleInfoCard()" class="glass-panel hover:bg-slate-800/90 text-sky-300 p-2 rounded-xl text-xs transition" title="เปิด/ปิดคำอธิบาย">
                 <i class="fa-solid fa-book-open"></i>
             </button>
-            <button onclick="openQuizModal()" class="glass-panel hover:bg-amber-600/80 text-amber-300 hover:text-white p-2.5 rounded-xl text-xs transition border border-amber-500/30" title="แบบทดสอบ ป.5">
+            <button onclick="openQuizModal()" class="glass-panel hover:bg-amber-600/80 text-amber-300 hover:text-white p-2 rounded-xl text-xs transition border border-amber-500/30" title="แบบทดสอบ ป.5">
                 <i class="fa-solid fa-lightbulb"></i>
             </button>
-            <button onclick="resetCameraView()" class="glass-panel hover:bg-slate-800/90 text-slate-300 p-2.5 rounded-xl text-xs transition" title="ดูภาพรวมทั้งหมด">
+            <button onclick="resetCameraView()" class="glass-panel hover:bg-slate-800/90 text-slate-300 p-2 rounded-xl text-xs transition" title="รีเซ็ตมุมมอง">
                 <i class="fa-solid fa-rotate-right"></i>
             </button>
         </div>
     </header>
 
-    <div class="fixed bottom-0 left-0 right-0 z-30 p-2.5 sm:p-4 flex flex-col items-center gap-2 pointer-events-none">
-        <div id="info-card" class="glass-panel rounded-2xl p-3 sm:p-4 w-full max-w-md pointer-events-auto transition-all duration-300 border border-sky-400/40 hidden">
+    <div class="fixed bottom-0 left-0 right-0 z-30 p-2 sm:p-3 flex flex-col items-center gap-1.5 pointer-events-none">
+        <div id="info-card" class="glass-panel rounded-2xl p-3 w-full max-w-md pointer-events-auto transition-all duration-300 border border-sky-400/40 hidden">
             <div class="flex justify-between items-start gap-2 mb-1">
                 <div class="flex items-center gap-2">
                     <span id="step-badge" class="bg-sky-500/20 text-sky-300 border border-sky-400/40 text-[10px] font-semibold px-2 py-0.5 rounded-full">ขั้นตอนที่ 1</span>
-                    <h2 id="step-title" class="text-sm sm:text-base font-bold text-white">1. การระเหยและการคายน้ำ</h2>
+                    <h2 id="step-title" class="text-sm font-bold text-white">1. การระเหยและการคายน้ำ</h2>
                 </div>
                 <button onclick="toggleInfoCard(false)" class="text-slate-400 hover:text-white p-1 leading-none">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
-            <p id="step-desc" class="sarabun text-xs sm:text-sm text-slate-200 leading-relaxed mb-2">
+            <p id="step-desc" class="sarabun text-xs text-slate-200 leading-relaxed mb-2">
                 ความร้อนจากดวงอาทิตย์ทำให้น้ำในทะเล แม่น้ำ ระเหยกลายเป็นไอน้ำ และพืชคายน้ำทางปากใบลอยขึ้นสู่ท้องฟ้า
             </p>
             <div class="flex justify-between items-center pt-1.5 border-t border-slate-700/70 text-[11px]">
@@ -382,46 +468,52 @@
             </div>
         </div>
 
-        <div class="glass-panel rounded-2xl p-1.5 w-full max-w-lg pointer-events-auto">
+        <div class="glass-panel rounded-2xl p-1 w-full max-w-lg pointer-events-auto">
             <div class="grid grid-cols-5 gap-1">
-                <button onclick="resetCameraView()" id="nav-btn-overview" class="step-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-center transition bg-sky-600/30 border border-sky-400/50 text-white">
+                <button onclick="resetCameraView()" id="nav-btn-overview" class="step-nav-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl text-center transition bg-sky-600/30 border border-sky-400/50 text-white">
                     <i class="fa-solid fa-earth-asia text-emerald-400 text-xs mb-0.5"></i>
-                    <span class="text-[10px] sm:text-xs font-medium leading-tight">ภาพรวม</span>
+                    <span class="text-[10px] font-medium leading-tight">ภาพรวม</span>
                 </button>
-                <button onclick="selectStep(0)" id="nav-btn-0" class="step-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
+                <button onclick="selectStep(0)" id="nav-btn-0" class="step-nav-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
                     <i class="fa-solid fa-sun text-amber-400 text-xs mb-0.5"></i>
-                    <span class="text-[10px] sm:text-xs font-medium leading-tight">1. ระเหย/คายน้ำ</span>
+                    <span class="text-[10px] font-medium leading-tight">1. ระเหย/คายน้ำ</span>
                 </button>
-                <button onclick="selectStep(1)" id="nav-btn-1" class="step-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
+                <button onclick="selectStep(1)" id="nav-btn-1" class="step-nav-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
                     <i class="fa-solid fa-cloud text-sky-300 text-xs mb-0.5"></i>
-                    <span class="text-[10px] sm:text-xs font-medium leading-tight">2. ควบแน่น</span>
+                    <span class="text-[10px] font-medium leading-tight">2. ควบแน่น</span>
                 </button>
-                <button onclick="selectStep(2)" id="nav-btn-2" class="step-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
+                <button onclick="selectStep(2)" id="nav-btn-2" class="step-nav-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
                     <i class="fa-solid fa-cloud-showers-heavy text-blue-400 text-xs mb-0.5"></i>
-                    <span class="text-[10px] sm:text-xs font-medium leading-tight">3. หยาดน้ำฟ้า</span>
+                    <span class="text-[10px] font-medium leading-tight">3. หยาดน้ำฟ้า</span>
                 </button>
-                <button onclick="selectStep(3)" id="nav-btn-3" class="step-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
+                <button onclick="selectStep(3)" id="nav-btn-3" class="step-nav-btn flex flex-col items-center justify-center py-1 px-1 rounded-xl text-center transition text-slate-300 hover:bg-slate-800/70">
                     <i class="fa-solid fa-water text-cyan-400 text-xs mb-0.5"></i>
-                    <span class="text-[10px] sm:text-xs font-medium leading-tight">4. น้ำไหลรวม</span>
+                    <span class="text-[10px] font-medium leading-tight">4. น้ำไหลรวม</span>
                 </button>
             </div>
         </div>
 
-        <div class="glass-panel rounded-full px-3 py-1.5 pointer-events-auto flex items-center gap-3 text-[11px]">
+        <div class="glass-panel rounded-full px-2.5 py-1 pointer-events-auto flex items-center gap-2 text-[10px] sm:text-[11px] flex-wrap justify-center">
             <button id="btn-play-pause" onclick="toggleAnimation()" class="flex items-center gap-1 text-white hover:text-sky-400 font-medium">
                 <i id="play-icon" class="fa-solid fa-pause text-sky-400"></i>
                 <span id="play-text">หยุด</span>
             </button>
             <div class="h-3 w-[1px] bg-slate-600"></div>
             <div class="flex items-center gap-1">
-                <button onclick="setSpeed(0.5)" id="spd-0.5" class="spd-btn px-1.5 py-0.5 rounded text-slate-400 hover:text-white">0.5x</button>
+                <button onclick="zoomModel(-0.15)" class="w-5 h-5 rounded-full bg-slate-700 hover:bg-sky-600 text-white flex items-center justify-center font-bold" title="ย่อขนาด AR">-</button>
+                <span id="arScaleLabel" class="text-sky-300 font-semibold min-w-[34px] text-center">100%</span>
+                <button onclick="zoomModel(0.15)" class="w-5 h-5 rounded-full bg-slate-700 hover:bg-sky-600 text-white flex items-center justify-center font-bold" title="ขยายขนาด AR">+</button>
+            </div>
+            <div class="h-3 w-[1px] bg-slate-600"></div>
+            <div class="flex items-center gap-1">
+                <button onclick="setSpeed(0.5)" id="spd-0.5" class="spd-btn px-1 py-0.5 rounded text-slate-400 hover:text-white">0.5x</button>
                 <button onclick="setSpeed(1)" id="spd-1" class="spd-btn px-1.5 py-0.5 rounded bg-sky-600 text-white font-bold">1x</button>
-                <button onclick="setSpeed(2)" id="spd-2" class="spd-btn px-1.5 py-0.5 rounded text-slate-400 hover:text-white">2x</button>
+                <button onclick="setSpeed(2)" id="spd-2" class="spd-btn px-1 py-0.5 rounded text-slate-400 hover:text-white">2x</button>
             </div>
             <div class="h-3 w-[1px] bg-slate-600"></div>
             <button id="btn-labels-toggle" onclick="toggleHotspots()" class="flex items-center gap-1 text-sky-300 hover:text-white">
                 <i class="fa-solid fa-tag"></i>
-                <span id="labels-text">ป้ายชื่อ: เปิด</span>
+                <span id="labels-text">ป้าย</span>
             </button>
         </div>
     </div>
@@ -481,7 +573,7 @@
 
     <script>
         const stepsData = [
-            { badge: "ขั้นตอนที่ 1", title: "1. การระเหยและการคายน้ำ", desc: "ความร้อนจากดวงอาทิตย์ทำให้น้ำในทะเล แม่น้ำ ระเหยกลายเป็นไอน้ำ และต้นไม้คายน้ำทางปากใบลอยขึ้นสู่ท้องฟ้า", camPos: { x: 4.5, y: 4.5, z: 11.5 }, target: { x: 1.0, y: 1.5, z: 0 } },
+            { badge: "ขั้นตอนที่ 1", title: "1. การระเหยและการคายน้ำ", desc: "ความร้อนจากดวงอาทิตย์ทำให้น้ำในทะเล แม่น้ำ ระเหยกลายเป็นไอน้ำ และต้นไม้คายน้ำออกมาทางปากใบ ลอยขึ้นสู่ชั้นบรรยากาศ", camPos: { x: 4.5, y: 4.5, z: 11.5 }, target: { x: 1.0, y: 1.5, z: 0 } },
             { badge: "ขั้นตอนที่ 2", title: "2. การควบแน่น (Condensation)", desc: "เมื่อไอน้ำลอยสูงขึ้นไปกระทบกับอากาศเย็นด้านบน จะกลั่นตัวเป็นละอองน้ำเล็กๆ เกาะกลุ่มรวมกันกลายเป็นก้อนเมฆบนท้องฟ้า", camPos: { x: 0, y: 6.2, z: 12.0 }, target: { x: 0, y: 3.6, z: 0 } },
             { badge: "ขั้นตอนที่ 3", title: "3. หยาดน้ำฟ้า / ฝนตก (Precipitation)", desc: "เมื่อละอองน้ำในก้อนเมฆรวมตัวกันจนมีขนาดใหญ่และหนักเกินกว่าอากาศจะพยุงไว้ได้ จะตกลงสู่พื้นโลกในรูปของฝน ลูกเห็บ หรือหิมะ", camPos: { x: -5.5, y: 5.0, z: 11.5 }, target: { x: -2.8, y: 2.0, z: 0 } },
             { badge: "ขั้นตอนที่ 4", title: "4. น้ำไหลรวม / น้ำสะสม (Collection)", desc: "น้ำฝนที่ตกลงมาจะไหลรวมตามลำธาร แม่น้ำ และบางส่วนซึมลงชั้นดินกลายเป็น 'น้ำใต้ดิน' เพื่อสะสมกลับสู่ทะเลและมหาสมุทรอีกครั้ง", camPos: { x: -1.5, y: 3.2, z: 12.5 }, target: { x: -0.5, y: -0.6, z: 0.8 } }
@@ -499,6 +591,7 @@
         let vaporParticles, transpirationParticles, rainParticles, riverRunoffParticles, infiltrationParticles, groundWaterParticles;
         let animatedArrows = [], hotspotAnchors = [], hotspotElements = [];
         let isPlaying = true, animSpeed = 1.0, showLabels = true, isARMode = false, arStream = null, currentStep = 0;
+        let modelScale = 1.0;
         let targetCamPos = null, targetLookAt = null;
         const clock = new THREE.Clock();
 
@@ -516,8 +609,8 @@
             controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
             controls.dampingFactor = 0.06;
-            controls.minDistance = 5;
-            controls.maxDistance = 26;
+            controls.minDistance = 2.5;
+            controls.maxDistance = 30;
             controls.maxPolarAngle = Math.PI * 0.85;
             controls.target.set(0, 0.8, 0);
             controls.addEventListener('start', () => { targetCamPos = null; targetLookAt = null; });
@@ -540,6 +633,14 @@
             updateVisualFocus(-1, true);
             window.addEventListener('resize', onWindowResize);
             animate();
+        }
+
+        function zoomModel(deltaScale) {
+            modelScale = Math.min(2.2, Math.max(0.4, +(modelScale + deltaScale).toFixed(2)));
+            if (worldGroup) {
+                worldGroup.scale.setScalar(modelScale);
+            }
+            document.getElementById('arScaleLabel').innerText = Math.round(modelScale * 100) + '%';
         }
 
         function buildEnvironment() {
@@ -765,6 +866,9 @@
         }
 
         function resetCameraView() {
+            modelScale = 1.0;
+            if (worldGroup) worldGroup.scale.setScalar(1.0);
+            document.getElementById('arScaleLabel').innerText = '100%';
             targetCamPos = new THREE.Vector3(0, 6.2, 14.5);
             targetLookAt = new THREE.Vector3(0, 0.8, 0);
             toggleInfoCard(false);
@@ -791,7 +895,7 @@
         function toggleHotspots() {
             showLabels = !showLabels;
             document.getElementById('hotspots-layer').style.display = showLabels ? 'block' : 'none';
-            document.getElementById('labels-text').innerText = showLabels ? 'ป้ายชื่อ: เปิด' : 'ป้ายชื่อ: ปิด';
+            document.getElementById('labels-text').innerText = showLabels ? 'ป้าย' : 'ซ่อนป้าย';
         }
 
         function showToast(msg) {
@@ -816,7 +920,7 @@
                     isARMode = true;
                     btnText.innerText = 'ปิดกล้อง AR';
                     btnIcon.className = 'fa-solid fa-video-slash text-rose-400';
-                    showToast("เปิดกล้อง AR สำเร็จ! ส่องไปที่โต๊ะเรียนได้เลย");
+                    showToast("เปิดกล้อง AR สำเร็จ! กด +/- เพื่อย่อขยายโมเดลบนโต๊ะ");
                 } catch (err) {
                     showToast("กรุณากด 'อนุญาต (Allow)' การใช้กล้องในเบราว์เซอร์");
                 }
@@ -945,6 +1049,7 @@
                 id: 'demo-math-1',
                 title: 'คณิตคิดเร็ว (Speed Math)',
                 category: 'math',
+                visibility: 'public',
                 icon: '🧮',
                 desc: 'ฝึกบวก ลบ คูณเลข แข่งกับเวลา 30 วินาที!',
                 createdAt: 1000,
@@ -954,22 +1059,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <script src="https://cdn.tailwindcss.com"><\/script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap" rel="stylesheet">
-<style>body { font-family: 'Prompt', sans-serif; }</style>
+<style>body, html { font-family: 'Prompt', sans-serif; height: 100%; margin: 0; overflow: hidden; }</style>
 </head>
-<body class="bg-indigo-50 h-[100dvh] overflow-hidden flex items-center justify-center p-3">
-  <div class="bg-white p-6 rounded-3xl shadow-xl max-w-md w-full text-center">
-    <div class="flex justify-between text-base font-bold mb-4">
+<body class="bg-indigo-50 h-full flex items-center justify-center p-3">
+  <div class="bg-white p-5 sm:p-7 rounded-3xl shadow-xl max-w-md w-full text-center">
+    <div class="flex justify-between text-base sm:text-lg font-bold mb-4">
       <span class="text-indigo-600 bg-indigo-100 px-3.5 py-1 rounded-full">คะแนน: <span id="score">0</span></span>
       <span class="text-rose-600 bg-rose-100 px-3.5 py-1 rounded-full">เวลา: <span id="time">30</span>s</span>
     </div>
     <div id="gameArea">
-      <div class="text-4xl sm:text-5xl font-bold text-slate-800 my-6" id="question">5 + 3 = ?</div>
+      <div class="text-4xl sm:text-5xl font-bold text-slate-800 my-5" id="question">5 + 3 = ?</div>
       <div id="feedback" class="h-6 text-sm font-bold mb-2"></div>
       <div class="grid grid-cols-2 gap-3" id="options"></div>
     </div>
     <div id="endArea" class="hidden">
       <div class="text-5xl mb-3">🏆</div>
-      <h2 class="text-2xl font-bold text-slate-800 mb-2">หมดเวลาแล้ว!</h2>
+      <h2 class="text-xl font-bold text-slate-800 mb-2">หมดเวลาแล้ว!</h2>
       <p class="text-base text-slate-600 mb-5">คุณทำได้ <span id="finalScore" class="font-bold text-indigo-600 text-2xl">0</span> คะแนน</p>
       <button onclick="startGame()" class="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold w-full hover:bg-indigo-700">เล่นอีกครั้ง</button>
     </div>
@@ -1014,14 +1119,14 @@
       optDiv.innerHTML = '';
       shuffled.forEach(num => {
         const btn = document.createElement('button');
-        btn.className = 'bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 font-bold text-2xl py-3.5 rounded-2xl transition';
+        btn.className = 'bg-slate-100 hover:bg-indigo-600 hover:text-white text-slate-800 font-bold text-xl sm:text-2xl py-3.5 rounded-2xl transition';
         btn.innerText = num;
         btn.onclick = () => {
           if (isLocked) return;
           isLocked = true;
           const fb = document.getElementById('feedback');
-          if(num === correctAns) { score += 10; document.getElementById('score').innerText = score; btn.className = 'bg-emerald-500 text-white font-bold text-2xl py-3.5 rounded-2xl transition'; fb.className = 'h-6 text-sm font-bold mb-2 text-emerald-600'; fb.innerText = '✓ ถูกต้อง! +10 คะแนน'; }
-          else { btn.className = 'bg-rose-500 text-white font-bold text-2xl py-3.5 rounded-2xl transition'; fb.className = 'h-6 text-sm font-bold mb-2 text-rose-600'; fb.innerText = '✗ ผิด! คำตอบที่ถูกคือ ' + correctAns; }
+          if(num === correctAns) { score += 10; document.getElementById('score').innerText = score; btn.className = 'bg-emerald-500 text-white font-bold text-xl sm:text-2xl py-3.5 rounded-2xl transition'; fb.className = 'h-6 text-sm font-bold mb-2 text-emerald-600'; fb.innerText = '✓ ถูกต้อง! +10 คะแนน'; }
+          else { btn.className = 'bg-rose-500 text-white font-bold text-xl sm:text-2xl py-3.5 rounded-2xl transition'; fb.className = 'h-6 text-sm font-bold mb-2 text-rose-600'; fb.innerText = '✗ ผิด! คำตอบที่ถูกคือ ' + correctAns; }
           setTimeout(nextQuestion, 600);
         };
         optDiv.appendChild(btn);
@@ -1034,30 +1139,57 @@
             }
         ];
 
-        let games = [];
+        let games = [...embeddedGames];
         let currentCategory = 'all';
         let currentPlayingGame = null;
+        let currentBlobUrl = null;
         let gameToDeleteId = null;
         let isTeacherMode = false;
+        let isFullScreen = false;
 
-        function initApp() {
-            const saved = localStorage.getItem('edugame_hub_standalone_v1');
-            if (saved) {
-                try {
-                    const parsed = JSON.parse(saved);
-                    games = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultGames];
-                } catch (e) {
-                    games = [...defaultGames];
+        function loadGames() {
+            const mergedMap = new Map();
+            embeddedGames.forEach(g => {
+                mergedMap.set(g.id, {
+                    ...g,
+                    visibility: g.visibility || 'public',
+                    code: decodeSecret(g.code)
+                });
+            });
+
+            const keysToCheck = ['edugame_hub_standalone_v2', 'edugame_hub_v2'];
+            keysToCheck.forEach(k => {
+                const saved = localStorage.getItem(k);
+                if (saved) {
+                    try {
+                        const parsed = JSON.parse(saved);
+                        if (Array.isArray(parsed)) {
+                            parsed.forEach(g => {
+                                if (g && g.id && g.title && g.code) {
+                                    mergedMap.set(g.id, {
+                                        ...g,
+                                        visibility: g.visibility || 'public',
+                                        code: decodeSecret(g.code)
+                                    });
+                                }
+                            });
+                        }
+                    } catch(e) {}
                 }
-            } else {
-                games = [...defaultGames];
-                saveGames();
-            }
+            });
+
+            games = Array.from(mergedMap.values());
+            games.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            saveGames();
             renderGames();
         }
 
         function saveGames() {
-            localStorage.setItem('edugame_hub_standalone_v1', JSON.stringify(games));
+            const toStore = games.map(g => ({
+                ...g,
+                code: g.visibility === 'private' ? encodeSecret(g.code) : g.code
+            }));
+            localStorage.setItem('edugame_hub_standalone_v2', JSON.stringify(toStore));
         }
 
         function openPinModal() {
@@ -1078,9 +1210,10 @@
                 isTeacherMode = true;
                 document.getElementById('teacherLoginBtn').classList.add('hidden');
                 document.getElementById('teacherActiveControls').classList.remove('hidden');
+                document.getElementById('privateCatBtn').classList.remove('hidden');
                 closePinModal();
                 renderGames();
-                showToast('ปลดล็อกโหมดคุณครูแล้ว สามารถเพิ่ม แก้ไขโค้ดทับ หรือเปลี่ยนรหัสได้');
+                showToast('ปลดล็อกโหมดคุณครูแล้ว (แสดงรายการส่วนตัวทั้งหมด)');
             } else {
                 document.getElementById('pinError').classList.remove('hidden');
             }
@@ -1093,7 +1226,6 @@
             document.getElementById('confirmNewPinInput').value = '';
             document.getElementById('changePinError').classList.add('hidden');
             document.getElementById('changePinModal').classList.remove('hidden');
-            setTimeout(() => document.getElementById('oldPinInput').focus(), 100);
         }
 
         function closeChangePinModal() {
@@ -1127,22 +1259,28 @@
             teacherPin = newPin;
             localStorage.setItem('edugame_teacher_pin', newPin);
             closeChangePinModal();
-            showToast('เปลี่ยนรหัสผ่านคุณครูใหม่เรียบร้อยแล้ว!');
+            showToast('เปลี่ยนรหัสผ่านคุณครูเรียบร้อยแล้ว!');
         }
 
         function lockTeacherMode() {
             isTeacherMode = false;
             document.getElementById('teacherLoginBtn').classList.remove('hidden');
             document.getElementById('teacherActiveControls').classList.add('hidden');
-            renderGames();
-            showToast('ล็อกโหมดคุณครูเรียบร้อยแล้ว');
+            document.getElementById('privateCatBtn').classList.add('hidden');
+            if (currentCategory === 'private') {
+                filterCategory('all');
+            } else {
+                renderGames();
+            }
+            showToast('ล็อกโหมดคุณครูและซ่อนสื่อส่วนตัวเรียบร้อยแล้ว');
         }
 
         const categoryInfo = {
             math: { name: 'คณิตศาสตร์', color: 'bg-blue-100 text-blue-700' },
             language: { name: 'ภาษา', color: 'bg-amber-100 text-amber-700' },
             science: { name: 'วิทยาศาสตร์ / AR', color: 'bg-emerald-100 text-emerald-700' },
-            general: { name: 'ฝึกสมอง / ทั่วไป', color: 'bg-purple-100 text-purple-700' }
+            general: { name: 'ฝึกสมอง / ทั่วไป', color: 'bg-purple-100 text-purple-700' },
+            resources: { name: 'คลังสื่อ / ข้อสอบ / PDF', color: 'bg-rose-100 text-rose-700' }
         };
 
         function renderGames() {
@@ -1151,9 +1289,18 @@
             const searchQuery = document.getElementById('searchInput').value.toLowerCase();
 
             const filtered = games.filter(g => {
-                const matchCat = currentCategory === 'all' || g.category === currentCategory;
+                // ซ่อนรายการส่วนตัว (private) ไม่ให้นักเรียนหรือคนนอกเห็นเมื่อไม่ได้อยู่ในโหมดคุณครู
+                const isPrivate = g.visibility === 'private';
+                if (isPrivate && !isTeacherMode) return false;
+
+                if (currentCategory === 'private') {
+                    if (!isPrivate) return false;
+                } else if (currentCategory !== 'all' && g.category !== currentCategory) {
+                    return false;
+                }
+
                 const matchSearch = (g.title || '').toLowerCase().includes(searchQuery) || (g.desc || '').toLowerCase().includes(searchQuery);
-                return matchCat && matchSearch;
+                return matchSearch;
             });
 
             grid.innerHTML = '';
@@ -1169,39 +1316,49 @@
 
             filtered.forEach(game => {
                 const cat = categoryInfo[game.category] || categoryInfo.general;
+                const isPrivate = game.visibility === 'private';
                 const card = document.createElement('div');
-                card.className = 'bg-white rounded-3xl p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group relative overflow-hidden';
+                card.className = isPrivate
+                    ? 'bg-rose-50/40 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-rose-200 flex flex-col justify-between group relative overflow-hidden'
+                    : 'bg-white rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col justify-between group relative overflow-hidden';
                 
                 const teacherBtnsHtml = isTeacherMode ? `
                     <div class="flex items-center gap-1 ml-1">
-                        <button onclick="openEditGameModal('${game.id}')" title="แก้ไข/เขียนโค้ดเกมทับ" class="text-indigo-500 hover:text-indigo-700 p-1.5 rounded-lg hover:bg-indigo-50 transition">
+                        <button onclick="openEditGameModal('${game.id}')" title="แก้ไข/เขียนโค้ดทับ" class="text-indigo-500 hover:text-indigo-700 p-1.5 rounded-lg hover:bg-indigo-50 transition">
                             <i class="fa-solid fa-pen-to-square text-sm"></i>
                         </button>
-                        <button onclick="promptDeleteGame('${game.id}')" title="ลบเกมนี้" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition">
+                        <button onclick="promptDeleteGame('${game.id}')" title="ลบรายการนี้" class="text-slate-400 hover:text-rose-500 p-1.5 rounded-lg hover:bg-rose-50 transition">
                             <i class="fa-solid fa-trash-can text-sm"></i>
                         </button>
                     </div>
                 ` : '';
 
+                const privateBadgeHtml = isPrivate ? `
+                    <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-600 text-white mb-2">
+                        <i class="fa-solid fa-lock"></i> ส่วนตัว (ซ่อนจากนักเรียน)
+                    </span>
+                ` : '';
+
                 card.innerHTML = `
                     <div>
-                        <div class="flex justify-between items-start mb-4">
-                            <div class="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform shadow-sm">
+                        <div class="flex justify-between items-start mb-3">
+                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center text-2xl sm:text-3xl group-hover:scale-110 transition-transform shadow-sm">
                                 ${game.icon || '🎮'}
                             </div>
                             <div class="flex items-center gap-1">
-                                <span class="text-xs font-semibold px-3 py-1 rounded-full ${cat.color}">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${cat.color}">
                                     ${cat.name}
                                 </span>
                                 ${teacherBtnsHtml}
                             </div>
                         </div>
-                        <h3 class="font-bold text-lg text-slate-800 mb-2 group-hover:text-indigo-600 transition line-clamp-1">${game.title}</h3>
-                        <p class="text-slate-500 text-sm mb-6 line-clamp-2 min-h-[40px]">${game.desc || 'คลิกปุ่มด้านล่างเพื่อเริ่มเล่นเกมการศึกษา'}</p>
+                        ${privateBadgeHtml}
+                        <h3 class="font-bold text-base sm:text-lg text-slate-800 mb-1.5 group-hover:text-indigo-600 transition line-clamp-1">${game.title}</h3>
+                        <p class="text-slate-500 text-xs sm:text-sm mb-5 line-clamp-2 min-h-[36px]">${game.desc || 'คลิกปุ่มด้านล่างเพื่อเปิดใช้งาน'}</p>
                     </div>
-                    <button onclick="playGame('${game.id}')" class="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-semibold py-3 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-play"></i>
-                        <span>เล่นเกมนี้</span>
+                    <button onclick="playGame('${game.id}')" class="w-full ${isPrivate ? 'bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-700 hover:to-pink-700' : 'bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700'} text-white font-semibold py-2.5 sm:py-3 rounded-2xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid ${isPrivate ? 'fa-folder-open' : 'fa-play'}"></i>
+                        <span>${isPrivate ? 'เปิดดูสื่อส่วนตัว' : 'เล่นเกมนี้'}</span>
                     </button>
                 `;
                 grid.appendChild(card);
@@ -1212,9 +1369,13 @@
             currentCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.dataset.cat === cat) {
-                    btn.className = 'cat-btn active bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition shadow-sm';
+                    btn.className = cat === 'private'
+                        ? 'cat-btn active bg-rose-600 text-white px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition shadow-sm'
+                        : 'cat-btn active bg-indigo-600 text-white px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition shadow-sm';
                 } else {
-                    btn.className = 'cat-btn bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-slate-200';
+                    btn.className = btn.dataset.cat === 'private'
+                        ? 'cat-btn bg-rose-50 text-rose-700 hover:bg-rose-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-rose-200'
+                        : 'cat-btn bg-white text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition border border-slate-200';
                 }
             });
             renderGames();
@@ -1224,7 +1385,8 @@
             if (!isTeacherMode) return openPinModal();
             document.getElementById('addGameForm').reset();
             document.getElementById('editGameId').value = '';
-            document.getElementById('modalFormTitle').innerText = 'เพิ่มเกมใหม่เข้าสู่ระบบ';
+            document.getElementById('visPublic').checked = true;
+            document.getElementById('modalFormTitle').innerText = 'เพิ่มเกม / สื่อการสอนใหม่';
             document.getElementById('addGameModal').classList.remove('hidden');
         }
 
@@ -1234,12 +1396,17 @@
             if (!game) return;
 
             document.getElementById('editGameId').value = game.id;
-            document.getElementById('modalFormTitle').innerText = 'แก้ไข / เขียนโค้ดเกมทับของเดิม';
+            document.getElementById('modalFormTitle').innerText = 'แก้ไข / เขียนโค้ดทับของเดิม';
             document.getElementById('gameTitle').value = game.title;
             document.getElementById('gameCategory').value = game.category || 'science';
             document.getElementById('gameIcon').value = game.icon || '🎮';
             document.getElementById('gameDesc').value = game.desc || '';
             document.getElementById('gameCode').value = game.code || '';
+            if (game.visibility === 'private') {
+                document.getElementById('visPrivate').checked = true;
+            } else {
+                document.getElementById('visPublic').checked = true;
+            }
             document.getElementById('addGameModal').classList.remove('hidden');
         }
 
@@ -1259,6 +1426,7 @@
             const editId = document.getElementById('editGameId').value.trim();
             const title = document.getElementById('gameTitle').value.trim();
             const category = document.getElementById('gameCategory').value;
+            const visibility = document.getElementById('visPrivate').checked ? 'private' : 'public';
             const icon = document.getElementById('gameIcon').value.trim() || '🎮';
             const desc = document.getElementById('gameDesc').value.trim();
             const code = document.getElementById('gameCode').value.trim();
@@ -1271,6 +1439,7 @@
                 id: gameId, 
                 title, 
                 category, 
+                visibility,
                 icon, 
                 desc, 
                 code, 
@@ -1283,16 +1452,100 @@
             } else {
                 games.unshift(gameData);
             }
-
             saveGames();
             renderGames();
             closeAddGameModal();
-            showToast(editId ? 'อัปเดตโค้ดเกม "' + title + '" เรียบร้อยแล้ว!' : 'เพิ่มเกม "' + title + '" เรียบร้อยแล้ว!');
+            showToast(visibility === 'private'
+                ? 'บันทึกสื่อส่วนตัว "' + title + '" แล้ว (ซ่อนจากนักเรียน)'
+                : 'บันทึก "' + title + '" เรียบร้อยแล้ว!');
         }
+
+        function openExportModal() {
+            if (!isTeacherMode) return openPinModal();
+            document.getElementById('exportModal').classList.remove('hidden');
+        }
+
+        function closeExportModal() {
+            document.getElementById('exportModal').classList.add('hidden');
+        }
+
+        function copyUpdatedSiteCode() {
+            const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            // เข้ารหัสรายการส่วนตัวก่อนฝังลงโค้ดเว็บ เพื่อไม่ให้คนเปิดดูซอร์สโค้ดตรงๆ ได้
+            const preparedGames = games.map(g => ({
+                ...g,
+                visibility: g.visibility || 'public',
+                code: g.visibility === 'private' ? encodeSecret(g.code) : g.code
+            }));
+            const serializedGames = JSON.stringify(preparedGames, null, 8).replace(/<\/script>/gi, '<\\/script>');
+            const updatedHtml = fullHtml.replace(
+                /const embeddedGames = \[[\s\S]*?\];\s*let games = \[\.\.\.embeddedGames\];/,
+                `const embeddedGames = ${serializedGames};\n\n        let games = [...embeddedGames];`
+            );
+
+            navigator.clipboard.writeText(updatedHtml).then(() => {
+                showToast('คัดลอกโค้ดเว็บฉบับอัปเดตแล้ว! นำไปวางทับใน index.html บน GitHub ได้เลย');
+            }).catch(() => {
+                const ta = document.createElement('textarea');
+                ta.value = updatedHtml;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                showToast('คัดลอกโค้ดเว็บฉบับอัปเดตแล้ว! นำไปวางทับใน GitHub ได้เลย');
+            });
+        }
+
+        function injectDownloadHelper(htmlCode) {
+            const helperScript = `
+<script>
+(function() {
+    document.addEventListener('click', function(e) {
+        const a = e.target.closest('a[download]');
+        if (a && a.href) {
+            const href = a.href;
+            const filename = a.getAttribute('download') || 'document.pdf';
+            if (href.startsWith('blob:')) {
+                e.preventDefault();
+                fetch(href).then(r => r.blob()).then(blob => {
+                    const reader = new FileReader();
+                    reader.onloadend = function() {
+                        window.parent.postMessage({ type: 'EDUGAME_DOWNLOAD', dataUrl: reader.result, filename: filename }, '*');
+                    };
+                    reader.readAsDataURL(blob);
+                });
+            } else if (href.startsWith('data:')) {
+                e.preventDefault();
+                window.parent.postMessage({ type: 'EDUGAME_DOWNLOAD', dataUrl: href, filename: filename }, '*');
+            }
+        }
+    }, true);
+})();
+<\/script>`;
+            if (htmlCode.includes('</body>')) {
+                return htmlCode.replace('</body>', helperScript + '\n</body>');
+            }
+            return htmlCode + helperScript;
+        }
+
+        window.addEventListener('message', function(event) {
+            if (event.data && event.data.type === 'EDUGAME_DOWNLOAD') {
+                const link = document.createElement('a');
+                link.href = event.data.dataUrl;
+                link.download = event.data.filename || 'document.pdf';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                showToast('กำลังดาวน์โหลด: ' + (event.data.filename || 'ไฟล์เอกสาร'));
+            }
+        });
 
         function playGame(id) {
             const game = games.find(g => g.id === id);
             if (!game) return;
+            if (game.visibility === 'private' && !isTeacherMode) {
+                return openPinModal();
+            }
 
             currentPlayingGame = game;
             document.getElementById('playerGameIcon').innerText = game.icon || '🎮';
@@ -1300,62 +1553,67 @@
             document.getElementById('playerGameDesc').innerText = game.desc || '';
             
             const iframe = document.getElementById('gameIframe');
-            const rawCode = (game.code || '').trim();
+            if (currentBlobUrl) {
+                URL.revokeObjectURL(currentBlobUrl);
+                currentBlobUrl = null;
+            }
 
+            const rawCode = decodeSecret((game.code || '').trim());
             if (/^https?:\/\//i.test(rawCode) && !rawCode.includes('<')) {
                 iframe.removeAttribute('srcdoc');
                 iframe.src = rawCode;
             } else {
-                iframe.removeAttribute('src');
-                iframe.srcdoc = rawCode;
+                const enhancedCode = injectDownloadHelper(rawCode);
+                const blob = new Blob([enhancedCode], { type: 'text/html;charset=utf-8' });
+                currentBlobUrl = URL.createObjectURL(blob);
+                iframe.removeAttribute('srcdoc');
+                iframe.src = currentBlobUrl;
             }
 
             document.getElementById('playGameModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
 
+        function toggleFullScreenPlayer() {
+            const header = document.getElementById('playerHeader');
+            const icon = document.getElementById('fullscreenIcon');
+            isFullScreen = !isFullScreen;
+            if (isFullScreen) {
+                header.classList.add('hidden');
+                let exitFsBtn = document.getElementById('floatingExitFsBtn');
+                if (!exitFsBtn) {
+                    exitFsBtn = document.createElement('button');
+                    exitFsBtn.id = 'floatingExitFsBtn';
+                    exitFsBtn.innerHTML = '<i class="fa-solid fa-compress"></i> ย่อแถบเมนู';
+                    exitFsBtn.className = 'fixed top-2 right-2 z-[60] bg-slate-900/80 hover:bg-rose-600 text-white text-[11px] px-2.5 py-1.5 rounded-full backdrop-blur border border-white/20 shadow-lg';
+                    exitFsBtn.onclick = toggleFullScreenPlayer;
+                    document.getElementById('playGameModal').appendChild(exitFsBtn);
+                }
+                exitFsBtn.classList.remove('hidden');
+            } else {
+                header.classList.remove('hidden');
+                const exitFsBtn = document.getElementById('floatingExitFsBtn');
+                if (exitFsBtn) exitFsBtn.classList.add('hidden');
+                icon.className = 'fa-solid fa-expand';
+            }
+        }
+
         function reloadCurrentGame() {
             if (!currentPlayingGame) return;
-            const iframe = document.getElementById('gameIframe');
-            const rawCode = (currentPlayingGame.code || '').trim();
-            iframe.removeAttribute('src');
-            iframe.srcdoc = '';
-            setTimeout(() => {
-                if (/^https?:\/\//i.test(rawCode) && !rawCode.includes('<')) {
-                    iframe.removeAttribute('srcdoc');
-                    iframe.src = rawCode;
-                } else {
-                    iframe.srcdoc = rawCode;
-                }
-            }, 50);
+            playGame(currentPlayingGame.id);
         }
 
         function closePlayModal() {
-            if (document.fullscreenElement) {
-                document.exitFullscreen().catch(() => {});
-            }
+            if (isFullScreen) toggleFullScreenPlayer();
             document.getElementById('playGameModal').classList.add('hidden');
             const iframe = document.getElementById('gameIframe');
-            iframe.removeAttribute('src');
-            iframe.srcdoc = '';
+            iframe.src = 'about:blank';
+            if (currentBlobUrl) {
+                URL.revokeObjectURL(currentBlobUrl);
+                currentBlobUrl = null;
+            }
             document.body.style.overflow = 'auto';
             currentPlayingGame = null;
-        }
-
-        function toggleFullScreenPlayer() {
-            const modal = document.getElementById('playGameModal');
-            const icon = document.getElementById('fullscreenIcon');
-            if (!document.fullscreenElement) {
-                if (modal.requestFullscreen) {
-                    modal.requestFullscreen().catch(() => {});
-                }
-                icon.className = 'fa-solid fa-compress';
-            } else {
-                if (document.exitFullscreen) {
-                    document.exitFullscreen().catch(() => {});
-                }
-                icon.className = 'fa-solid fa-expand';
-            }
         }
 
         function promptDeleteGame(id) {
@@ -1374,7 +1632,7 @@
                 games = games.filter(g => g.id !== gameToDeleteId);
                 saveGames();
                 renderGames();
-                showToast('ลบเกมเรียบร้อยแล้ว');
+                showToast('ลบรายการเรียบร้อยแล้ว');
                 closeDeleteModal();
             }
         });
@@ -1383,10 +1641,11 @@
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').innerText = msg;
             toast.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3000);
+            clearTimeout(window.mainToastTimer);
+            window.mainToastTimer = setTimeout(() => { toast.classList.add('translate-y-20', 'opacity-0'); }, 3500);
         }
 
-        initApp();
+        loadGames();
     </script>
 </body>
 </html>
